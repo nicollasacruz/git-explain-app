@@ -6,14 +6,14 @@ import { useProgresso } from '@/hooks/useProgresso'
 import { useState } from 'react'
 
 interface BotaoMarcarCompletoProps {
-  atoNumero: number
+  lessionNumero: number
 }
 
-export function BotaoMarcarCompleto({ atoNumero }: BotaoMarcarCompletoProps) {
+export function BotaoMarcarCompleto({ lessionNumero }: BotaoMarcarCompletoProps) {
   const { progress, refresh } = useProgresso()
   const [loading, setLoading] = useState(false)
 
-  const isCompleto = Boolean(progress?.atoAtual && progress.atoAtual >= atoNumero)
+  const isCompleto = Boolean(progress?.lessionAtual && progress.lessionAtual >= lessionNumero)
 
   const marcarCompleto = async () => {
     setLoading(true)
@@ -21,14 +21,14 @@ export function BotaoMarcarCompleto({ atoNumero }: BotaoMarcarCompletoProps) {
       await fetch('/api/progresso', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ atoAtual: atoNumero }),
+        body: JSON.stringify({ lessionAtual: lessionNumero }),
       })
       await refresh()
-      
+
       // Disparar evento para atualizar o sidebar
       window.dispatchEvent(new Event('progressUpdated'))
     } catch (error) {
-      console.error('Erro ao marcar ato como completo:', error)
+      console.error('Erro ao marcar lession como completa:', error)
     } finally {
       setLoading(false)
     }

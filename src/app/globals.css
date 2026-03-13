@@ -40,7 +40,6 @@
 
   /* Cores das Branches */
   --branch-master: #e53e3e;
-  --branch-develop: #ed8936;
   --branch-feature: #38a169;
   --branch-release: #d69e2e;
   --branch-hotfix: #e53e3e;
@@ -288,7 +287,6 @@ body {
 }
 
 .branch-badge.master { background: var(--branch-master); color: white; }
-.branch-badge.develop { background: var(--branch-develop); color: white; }
 .branch-badge.feature { background: var(--branch-feature); color: white; }
 .branch-badge.release { background: var(--branch-release); color: var(--azul-900); }
 .branch-badge.hotfix { background: var(--branch-hotfix); color: white; }

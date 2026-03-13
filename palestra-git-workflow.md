@@ -35,7 +35,7 @@
      ▼               ▼               ▼         ▼          ▼          ▼
 ┌─────────┐    ┌─────────┐    ┌─────────┐ ┌───────┐ ┌───────┐ ┌───────┐
 │  TIPO   │    │ ESCOPO  │    │MENSAGEM │ │MAJOR  │ │MINOR  │ │PATCH  │
-│feat/fix │    │[módulo] │    │Imperat. │ │Break. │ │feat   │ │fix    │
+│feat/fix │    │[lession] │    │Imperat. │ │Break. │ │feat   │ │fix    │
 │docs/... │    │opcional │    │Claro    │ │Change │ │       │ │       │
 └─────────┘    └─────────┘    └─────────┘ └───────┘ └───────┘ └───────┘
 ```
@@ -46,7 +46,7 @@
 CONVENTIONAL COMMITS
 ├── Estrutura: <tipo>[escopo]: <descrição>
 │   ├── tipo → feat, fix, docs, style, refactor, test, chore, perf, ci, build
-│   ├── escopo → componente, módulo, área afetada
+│   ├── escopo → componente, lession, área afetada
 │   └── descrição → verbo imperativo, máx ~50 chars
 │
 ├── Benefícios

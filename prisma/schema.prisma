@@ -60,7 +60,7 @@ model VerificationToken {
 model Progress {
   id                  String   @id @default(cuid())
   userId              String   @unique
-  atoAtual            Int      @default(1)
+  lessionAtual        Int      @default(1) @map("atoAtual")
   exerciciosCompletos Int[]    @default([])
   pontuacaoTotal      Int      @default(0)
 
@@ -89,10 +89,47 @@ model Submission {
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
-model PalestraSession {
+model Module {
+  id        String    @id @default(cuid())
+  nome      String
+  slug      String    @unique
+  descricao String?
+  lessions  Lession[]
+
+  @@map("Formacao")
+}
+
+model Lession {
+  id         String     @id @default(cuid())
+  nome       String
+  slug       String
+  ordem      Int
+  moduleId   String     @map("formacaoId")
+  module     Module     @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  exercicios Exercise[]
+
+  @@unique([moduleId, slug])
+  @@map("Modulo")
+}
+
+model Exercise {
   id        String   @id @default(cuid())
-  codigo    String   @unique
-  atoAtual  Int      @default(1)
-  ativo     Boolean  @default(true)
-  createdAt DateTime @default(now())
+  nome      String
+  slug      String
+  ordem     Int
+  lessionId String   @map("moduloId")
+  lession   Lession  @relation(fields: [lessionId], references: [id], onDelete: Cascade)
+  descricao String?
+
+  @@unique([lessionId, slug])
+}
+
+model ModuleSession {
+  id           String   @id @default(cuid())
+  codigo       String   @unique
+  lessionAtual Int      @default(1) @map("atoAtual")
+  ativo        Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  @@map("PalestraSession")
 }

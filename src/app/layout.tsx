@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Git Flow Explain - Aprende Git Flow Interativamente",
-  description: "Palestra interativa sobre Git Flow, Conventional Commits e Semantic Versioning com exercícios e correção via IA",
-  keywords: ["git", "git flow", "conventional commits", "semantic versioning", "tutorial", "palestra"],
+  title: "GitHub Workflow Explain - Aprende Workflow Interativamente",
+  description: "Module interativo sobre GitHub Workflow, Conventional Commits e Semantic Versioning com exercícios e correção via IA",
+  keywords: ["git", "github workflow", "pull request", "conventional commits", "semantic versioning", "tutorial", "module"],
 };
 
 export default function RootLayout({

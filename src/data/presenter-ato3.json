@@ -1,7 +1,7 @@
 {
   "atoNumero": 3,
   "title": "Ato 3 - A Transformação",
-  "tldr": "Demonstrar de forma inegável o impacto real da adoção de Conventional Commits, Git Flow e SemVer: histórico legível, releases previsíveis, rollback seguro, QA confiante e menos stress em produção.",
+  "tldr": "Demonstrar de forma inegável o impacto real da adoção de Conventional Commits, GitHub Workflow e SemVer: histórico legível, releases previsíveis, rollback seguro, QA confiante e menos stress em produção.",
   "keyPoints": [
     "O histórico deixa de ser ruído e passa a ser fonte confiável de verdade",
     "Changelog passa a ser gerado automaticamente a partir dos commits",
@@ -79,7 +79,7 @@
     "2) git log (depois): mostrar histórico com Conventional Commits e localizar a mesma mudança rapidamente.",
     "3) GitHub Releases: abrir uma release gerada automaticamente e ler o changelog (features, fixes, docs).",
     "4) Rollback: escolher uma tag antiga e simular git checkout <tag> (ou git revert) explicando segurança do processo.",
-    "5) Hotfix: mostrar que um hotfix gera PATCH e é integrado a master + develop, mantendo o fluxo limpo."
+    "5) Hotfix: mostrar que um hotfix gera PATCH e volta para master com rastreabilidade total."
   ],
   "technicalImpact": [
     "Rastreabilidade total entre Issue → Branch → Commit → PR → Release → Deploy",
