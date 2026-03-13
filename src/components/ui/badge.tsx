@@ -19,10 +19,9 @@ const commitColors: Record<TipoCommit, string> = {
 
 const branchColors: Record<TipoBranch, string> = {
   master: 'bg-[#e53e3e] text-white',
-  develop: 'bg-[#ed8936] text-white',
   feature: 'bg-[#38a169] text-white',
   release: 'bg-[#d69e2e] text-[#1a365d]',
-  hotfix: 'bg-[#e53e3e] text-white'
+  hotfix: 'bg-[#c53030] text-white'
 }
 
 export interface CommitBadgeProps extends HTMLAttributes<HTMLSpanElement> {

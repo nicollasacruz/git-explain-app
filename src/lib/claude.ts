@@ -94,9 +94,9 @@ export async function analisarMensagemCommit(
     messages: [
       {
         role: 'user',
-        content: `És um code reviewer especializado em Conventional Commits para uma formação interna.
+        content: `És um code reviewer especializado em Conventional Commits para um module interno.
 
-IMPORTANTE: Esta é uma formação interna de protocolo do setor. Sê FLEXÍVEL e ENCORAJADOR:
+IMPORTANTE: Este é um module interno de protocolo do setor. Sê FLEXÍVEL e ENCORAJADOR:
 - ACEITA qualquer idioma (português, inglês, espanhol, etc.)
 - A avaliação NÃO precisa ser exata ou rigorosa
 - Foca no conceito geral, não em detalhes
@@ -173,7 +173,7 @@ export async function validarScreenshot(
             type: 'text',
             text: `Analisa esta screenshot de um terminal onde o utilizador deveria ter executado os seguintes comandos Git:
 
-IMPORTANTE: Esta é uma formação interna de protocolo do setor. Sê FLEXÍVEL e ENCORAJADOR:
+IMPORTANTE: Este é um module interno de protocolo do setor. Sê FLEXÍVEL e ENCORAJADOR:
 - ACEITA variações nos comandos (ordem diferente, flags extras, etc.)
 - Se o conceito está correto, considera como feito
 - Foca na intenção, não na execução exata
@@ -268,9 +268,9 @@ export async function avaliarChangelog(
     messages: [
       {
         role: 'user',
-        content: `És um especialista em Changelogs e Conventional Commits para uma formação interna.
+        content: `És um especialista em Changelogs e Conventional Commits para um module interno.
 
-IMPORTANTE: Esta é uma formação interna de protocolo do setor. Sê FLEXÍVEL e ENCORAJADOR:
+IMPORTANTE: Este é um module interno de protocolo do setor. Sê FLEXÍVEL e ENCORAJADOR:
 - ACEITA qualquer idioma (português, inglês, espanhol, etc.)
 - A avaliação NÃO precisa ser exata ou rigorosa
 - Foca no conceito geral: agrupamento por tipo, formatação básica
@@ -334,9 +334,9 @@ export async function avaliarRelease(
     messages: [
       {
         role: 'user',
-        content: `Atua como um release manager para uma formação interna.
+        content: `Atua como um release manager para um module interno.
 
-IMPORTANTE: Esta é uma formação interna de protocolo do setor. Sê FLEXÍVEL e ENCORAJADOR:
+IMPORTANTE: Este é um module interno de protocolo do setor. Sê FLEXÍVEL e ENCORAJADOR:
 - ACEITA qualquer idioma (português, inglês, espanhol, etc.)
 - A avaliação NÃO precisa ser exata ou rigorosa
 - Foca nos conceitos: versão correta, sem breaking changes

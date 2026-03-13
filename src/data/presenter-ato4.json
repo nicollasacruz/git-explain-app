@@ -81,7 +81,7 @@
   "governanceModel": {
     "rules": [
       "Toda mudança entra por Pull Request",
-      "Toda branch segue padrão Git Flow",
+      "Toda branch segue o padrão definido pela equipa no GitHub",
       "Todo commit segue Conventional Commits",
       "Toda versão tem tag e release",
       "Toda master está protegida por regras"

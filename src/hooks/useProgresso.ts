@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 interface Progress {
   id: string
   userId: string
-  atoAtual: number
+  lessionAtual: number
   exerciciosCompletos: number[]
   pontuacaoTotal: number
   pontuacaoEx1: number

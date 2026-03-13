@@ -1,282 +1,128 @@
-'use client'
-
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import Link from 'next/link'
 import Image from 'next/image'
-import { useSession } from 'next-auth/react'
-import { useRouter } from 'next/navigation'
-import { useEffect } from 'react'
+import { ArrowRight, ShieldCheck, Sparkles } from 'lucide-react'
 
 export default function HomePage() {
-  const { data: session, status } = useSession()
-  const router = useRouter()
-
-  useEffect(() => {
-    if (status === 'authenticated') {
-      router.push('/ato-1')
-    }
-  }, [status, router])
-
-  if (status === 'loading') {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-pulse text-[#d69e2e] text-lg">A carregar...</div>
-      </div>
-    )
-  }
-
   return (
-    <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="container mx-auto px-4 py-20">
-        <div className="max-w-5xl mx-auto text-center">
-          {/* Imagem Hero */}
-          <div className="mb-8 relative w-full max-w-4xl mx-auto">
-            <Image
-              src="/images/hero.png"
-              alt="Developers collaborating on Git Flow"
-              width={1200}
-              height={675}
-              priority
-              className="rounded-2xl shadow-2xl"
-            />
-          </div>
+    <main className="relative min-h-screen overflow-hidden">
+      <Image
+        src="/assets/Fundo_topo.png"
+        alt="Fundo module GitHub Workflow"
+        fill
+        className="object-cover -z-20"
+        priority
+      />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#030711]/90 via-[#09142a]/85 to-[#030b19]/90 -z-10" />
+      <div className="absolute -right-48 -top-48 h-96 w-96 rounded-full bg-[#2f4b8d]/30 blur-[180px]" />
+      <div className="absolute -left-40 bottom-0 h-96 w-96 rounded-full bg-[#0f9dc7]/20 blur-[200px]" />
 
-          {/* Título Principal */}
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 animate-fade-in">
-            Git Flow, Conventional Commits<br />
-            <span className="text-[#d69e2e]">& Semantic Versioning</span>
-          </h1>
-
-          <p className="text-xl md:text-2xl text-[#cbd5e0] mb-8 max-w-3xl mx-auto">
-            Formação interna sobre práticas de versionamento com exercícios corrigidos por IA, focada na nossa equipa
-          </p>
-
-          {/* CTAs */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <Link href="/register">
-              <Button variant="primary" size="lg" className="w-full sm:w-auto text-lg px-8 py-4">
-                Entrar na formação
-              </Button>
-            </Link>
-            <Link href="/login">
-              <Button variant="secondary" size="lg" className="w-full sm:w-auto text-lg px-8 py-4">
-                Já tenho conta
-              </Button>
-            </Link>
-          </div>
-
-          {/* Stats */}
-          <div className="grid grid-cols-3 gap-4 max-w-2xl mx-auto mt-16">
-            <div className="text-center">
-              <div className="text-4xl font-bold text-[#d69e2e]">4</div>
-              <div className="text-sm text-[#cbd5e0] mt-1">Atos Narrativos</div>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-[#d69e2e]">8</div>
-              <div className="text-sm text-[#cbd5e0] mt-1">Exercícios Interativos</div>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-[#d69e2e]">100%</div>
-              <div className="text-sm text-[#cbd5e0] mt-1">Correção com IA</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Os 4 Atos */}
-      <section className="container mx-auto px-4 py-20 bg-[#2a4365]/30">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-white text-center mb-12">
-            Trilha da formação
-          </h2>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            {/* Ato 1 */}
-            <Card interactive>
-              <CardHeader>
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-4xl">😰</span>
-                  <div>
-                    <CardTitle>Ato 1: O Caos</CardTitle>
-                    <CardDescription>Era uma vez um time de devs...</CardDescription>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <p className="text-[#cbd5e0]">
-                  A história do caos nos commits e a frustração de não saber o que está em produção
-                </p>
-              </CardContent>
-            </Card>
-
-            {/* Ato 2 */}
-            <Card interactive>
-              <CardHeader>
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-4xl">💡</span>
-                  <div>
-                    <CardTitle>Ato 2: A Descoberta</CardTitle>
-                    <CardDescription>Existe um jeito melhor...</CardDescription>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <p className="text-[#cbd5e0]">
-                  Conventional Commits, Git Flow e Semantic Versioning explicados de forma prática
-                </p>
-              </CardContent>
-            </Card>
-
-            {/* Ato 3 */}
-            <Card interactive>
-              <CardHeader>
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-4xl">✨</span>
-                  <div>
-                    <CardTitle>Ato 3: A Transformação</CardTitle>
-                    <CardDescription>Vê a diferença...</CardDescription>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <p className="text-[#cbd5e0]">
-                  O mesmo projeto, agora organizado com as práticas aprendidas
-                </p>
-              </CardContent>
-            </Card>
-
-            {/* Ato 4 */}
-            <Card interactive>
-              <CardHeader>
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-4xl">🚀</span>
-                  <div>
-                    <CardTitle>Ato 4: O Novo Mundo</CardTitle>
-                    <CardDescription>A equipa que adotou isto...</CardDescription>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <p className="text-[#cbd5e0]">
-                  Os resultados tangíveis e o caminho a seguir
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Funcionalidades */}
-      <section className="container mx-auto px-4 py-20">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-white text-center mb-12">
-            O que vamos praticar
-          </h2>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <span className="text-2xl">📝</span>
-                  Conventional Commits
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-[#cbd5e0] text-sm">
-                  Escreve mensagens de commit claras e consistentes que facilitam a geração automática de changelogs
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <span className="text-2xl">🌿</span>
-                  Git Flow
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-[#cbd5e0] text-sm">
-                  Domina o fluxo de trabalho com branches: master, develop, feature, release e hotfix
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <span className="text-2xl">🔢</span>
-                  Semantic Versioning
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-[#cbd5e0] text-sm">
-                  Entende MAJOR.MINOR.PATCH e como versionar o teu software de forma profissional
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Exercícios */}
-          <div className="mt-16">
-            <h3 className="text-2xl font-bold text-white text-center mb-8">
-              8 exercícios interativos
-            </h3>
-
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {[
-                { num: 1, nome: 'Classifica o Commit', icon: '✅' },
-                { num: 2, nome: 'Reescreve o Commit', icon: '✏️' },
-                { num: 3, nome: 'Simulação Git Flow', icon: '🔄' },
-                { num: 4, nome: 'Code Review', icon: '👀' },
-                { num: 5, nome: 'Próxima Versão', icon: '🔢' },
-                { num: 6, nome: 'Tag & Release', icon: '🏷️' },
-                { num: 7, nome: 'Simulação Release', icon: '📦' },
-                { num: 8, nome: 'Gera Changelog', icon: '📋' }
-              ].map(ex => (
-                <div
-                  key={ex.num}
-                  className="bg-[#2a4365] rounded-lg p-4 border border-[#2c5282] text-center"
-                >
-                  <div className="text-3xl mb-2">{ex.icon}</div>
-                  <div className="text-sm font-medium text-white">{ex.nome}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="border-t border-[#2c5282] py-8">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-[#718096]">
+      <div className="relative min-h-screen flex items-center">
+        <div className="container mx-auto px-6 py-12 max-w-6xl space-y-12">
+          <header className="flex items-center justify-between gap-4 text-white/70 text-sm">
             <div className="flex items-center gap-3">
-              <Image
-                src="/images/mascote.png"
-                alt="Git Flow Octopus Mascot"
-                width={48}
-                height={48}
-                className="w-12 h-12"
-              />
-              <p>© 2025 Mecwide - Git Flow Explain. Formação interna — uso restrito à equipa.</p>
+              <div className="h-9 w-9 rounded-xl bg-white/10 flex items-center justify-center">
+                <ShieldCheck className="h-5 w-5 text-[#f4c15d]" />
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-[0.5em] text-[#f5d08a]">Module Interna</p>
+                <p className="text-white font-medium">Mecwide Academy</p>
+              </div>
             </div>
-            <div className="flex gap-6 text-sm">
-              <a href="https://www.conventionalcommits.org/" target="_blank" rel="noopener" className="hover:text-[#d69e2e]">
-                Conventional Commits
-              </a>
-              <a href="https://semver.org/" target="_blank" rel="noopener" className="hover:text-[#d69e2e]">
-                SemVer
-              </a>
-              <a href="https://nvie.com/posts/a-successful-git-branching-model/" target="_blank" rel="noopener" className="hover:text-[#d69e2e]">
-                Git Flow
-              </a>
+            <div className="flex gap-6 text-xs uppercase tracking-[0.3em] text-white/40">
+              <span>Conventional Commits</span>
+              <span>GitHub Workflow</span>
+              <span>SemVer</span>
+            </div>
+          </header>
+
+          <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] items-center">
+            <div className="space-y-10">
+              <div className="space-y-6 text-center lg:text-left">
+                <h1 className="text-4xl lg:text-6xl font-bold text-white leading-tight">
+                  Bem-vindo à plataforma de treinamentos
+                </h1>
+                <p className="text-lg text-white/70 max-w-2xl mx-auto lg:mx-0">
+                  Escolhe a trilha certa para o teu momento e segue um caminho guiado com lessions,
+                  exercícios interativos e feedback instantâneo.
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                <Link href="/register">
+                  <Button size="lg" className="w-full sm:w-auto px-8 py-4 text-lg gap-2">
+                    Criar minha conta
+                    <ArrowRight className="w-5 h-5" />
+                  </Button>
+                </Link>
+                <Link href="/login">
+                  <Button size="lg" className="w-full sm:w-auto text-lg text-white border-white/30 hover:bg-white/10">
+                    Já tenho conta
+                  </Button>
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-white/80">
+                {[
+                  { label: 'Equipa preparada em', value: '35-50 min', helper: 'Sessão live + prática' },
+                  { label: 'Satisfação interna', value: '98%', helper: 'Feedback das turmas' },
+                ].map((stat) => (
+                  <div key={stat.label} className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur">
+                    <p className="text-xs uppercase tracking-[0.4em] text-white/50">{stat.label}</p>
+                    <p className="text-3xl font-semibold text-white mt-1">{stat.value}</p>
+                    <p className="text-sm text-white/60">{stat.helper}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-gradient-to-b from-[#0b1a30]/80 to-[#070f1e]/90 rounded-[32px] border border-white/10 shadow-[0_20px_80px_rgba(0,0,0,0.45)] p-8 space-y-6 backdrop-blur-xl">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-xs uppercase tracking-[0.4em] text-[#f4c15d]/80">Próxima turma</p>
+                  <h2 className="text-3xl font-semibold text-white mt-2">GitHub Workflow & Versionamento</h2>
+                </div>
+                <Sparkles className="h-6 w-6 text-[#f4c15d]" />
+              </div>
+              <p className="text-white/70">
+                Fluxo completo com Conventional Commits, Pull Requests, GitHub Actions e SemVer aplicado ao dia a dia das squads.
+              </p>
+
+              <div className="grid grid-cols-2 gap-4">
+                {[
+                  { label: 'Lessions', value: '4', helper: 'Conteúdo guiado' },
+                  { label: 'Exercícios', value: '8', helper: 'Prática interativa' },
+                ].map((stat) => (
+                  <div key={stat.label} className="rounded-2xl border border-white/10 bg-white/5 p-4 text-white">
+                    <p className="text-xs uppercase tracking-[0.4em] text-white/50">{stat.label}</p>
+                    <p className="text-3xl font-bold">{stat.value}</p>
+                    <p className="text-xs text-white/60">{stat.helper}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="rounded-2xl border border-white/10 bg-[#060e1b]/60 p-4 space-y-3 text-white/80">
+                <div className="flex items-center justify-between text-sm">
+                  <span className="uppercase tracking-[0.3em] text-white/40">Sessão ao vivo</span>
+                  <span className="text-white font-semibold">Acesso imediato</span>
+                </div>
+                <div className="h-2 bg-white/10 rounded-full overflow-hidden">
+                  <div className="h-full bg-gradient-to-r from-[#f4c15d] to-[#f08a24] w-full" />
+                </div>
+                <p className="text-xs text-white/50">
+                  Inclui anotação automática de progresso, gamificação e ferramentas de apoio ao apresentador.
+                </p>
+              </div>
+
+              <Link href="/trails">
+                <Button variant="secondary" className="w-full text-base">
+                  Escolher trilha
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
-      </footer>
-    </div>
+      </div>
+    </main>
   )
 }

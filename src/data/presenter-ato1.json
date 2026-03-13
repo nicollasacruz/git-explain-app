@@ -58,7 +58,7 @@
     "Impossibilidade de gerar changelog confiável",
     "Impossibilidade de aplicar release gates por tipo de mudança",
     "Impossibilidade de detectar breaking changes automaticamente",
-    "Dificuldade em aplicar Git Flow corretamente",
+    "Dificuldade em aplicar uma convenção de branches corretamente",
     "Aumento direto no Lead Time de deploy",
     "Aumento no número de hotfixes emergenciais"
   ],

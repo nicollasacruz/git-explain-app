@@ -20,7 +20,7 @@ export async function GET() {
       progress = await prisma.progress.create({
         data: {
           userId: session.user.id,
-          atoAtual: 1,
+          lessionAtual: 1,
           exerciciosCompletos: [],
           pontuacaoTotal: 0,
         },
@@ -44,7 +44,7 @@ export async function PUT(request: Request) {
 
     const body = await request.json()
     const {
-      atoAtual,
+      lessionAtual,
       exerciciosCompletos,
       pontuacaoTotal,
       exercicioId,
@@ -52,8 +52,8 @@ export async function PUT(request: Request) {
     } = body
 
     // Se está a atualizar pontuação de um exercício específico
-    const updateData: any = {
-      ...(atoAtual !== undefined && { atoAtual }),
+    const updateData: Record<string, unknown> = {
+      ...(lessionAtual !== undefined && { lessionAtual }),
       ...(exerciciosCompletos !== undefined && { exerciciosCompletos }),
       ...(pontuacaoTotal !== undefined && { pontuacaoTotal }),
     }
@@ -95,7 +95,7 @@ export async function PUT(request: Request) {
       update: updateData,
       create: {
         userId: session.user.id,
-        atoAtual: atoAtual || 1,
+        lessionAtual: lessionAtual || 1,
         exerciciosCompletos: exerciciosCompletos || [],
         pontuacaoTotal: pontuacaoTotal || 0,
       },

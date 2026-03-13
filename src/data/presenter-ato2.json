@@ -1,10 +1,10 @@
 {
   "atoNumero": 2,
   "title": "Ato 2 - A Descoberta",
-  "tldr": "Mostrar de forma prática como Conventional Commits, Git Flow e SemVer transformam caos em previsibilidade, permitindo controlo total sobre o que entra em produção, quando entra e com que risco.",
+  "tldr": "Mostrar de forma prática como Conventional Commits, GitHub Workflow e SemVer transformam caos em previsibilidade, permitindo controlo total sobre o que entra em produção, quando entra e com que risco.",
   "keyPoints": [
     "Conventional Commits transforma mensagens soltas em dados estruturados",
-    "Git Flow cria trilhos previsíveis para features, releases e hotfixes",
+    "GitHub Workflow cria trilhos previsíveis para features, releases e hotfixes",
     "SemVer traduz mudanças técnicas em impacto claro para produto e QA",
     "Commits passam a alimentar automaticamente changelog e versionamento",
     "CI/CD passa a confiar no tipo de mudança para decidir fluxos de deploy",
@@ -36,22 +36,22 @@
     "Pergunte quem já abriu um PR sem saber se era feature ou hotfix.",
     "Apresente Conventional Commits como a gramática mínima do time.",
     "Mostre que uma mensagem boa evita 10 perguntas depois.",
-    "Introduza Git Flow como o mapa oficial do tráfego de código.",
+    "Introduza GitHub Workflow como o mapa oficial do tráfego de código.",
     "Mostre que ninguém mais precisa adivinhar onde trabalhar.",
     "Finalize com SemVer como linguagem comum entre dev, QA e produto."
   ],
   "demo": [
     "Escreva um commit ruim: 'ajustes finais' → reescreva como 'fix(auth): corrigir refresh de token expirado'.",
-    "Crie ao vivo a branch 'feature/cupom-desconto' a partir de develop.",
+    "Crie ao vivo a branch 'feature/cupom-desconto' a partir de master.",
     "Explique por que essa feature nunca entra direto na master.",
-    "Simule um PR dessa feature para develop.",
+    "Simule um PR dessa feature para master.",
     "Pergunte: isso entra num release MAJOR, MINOR ou PATCH?",
     "Simule a criação da tag v1.4.0 com base nos commits feat."
   ],
   "handsOnSteps": [
     "1) No repo: mostrar git log curto e escrever um commit ruim ('ajustes finais'); em seguida reescrever como Conventional Commit (ex: fix(auth): corrigir refresh token).",
-    "2) Criar branch feature/cupom-desconto a partir de develop (git checkout develop && git checkout -b feature/cupom-desconto).",
-    "3) Explicar que feature volta para develop via PR — nunca direto em master; abrir PR de exemplo (pode ser mock).",
+    "2) Criar branch feature/cupom-desconto a partir de master (git checkout master && git checkout -b feature/cupom-desconto).",
+    "3) Explicar que feature volta para master via PR — nunca direto em master; abrir PR de exemplo (pode ser mock).",
     "4) Classificar commits: feat sobe MINOR, fix sobe PATCH, feat! sobe MAJOR; decidir a versão alvo (ex: 1.4.0).",
     "5) Criar tag de exemplo (git tag v1.4.0) e mencionar que no CI seria criada automaticamente pelo standard-version/semantic-release.",
     "6) Mostrar rapidamente (se disponível) uma release real no GitHub para reforçar o resultado final do fluxo."
@@ -64,9 +64,9 @@
       "docs, chore, style, refactor → não alteram versão"
     ],
     "gitFlow": [
-      "feature/* → nasce em develop, morre em develop",
-      "release/* → nasce em develop, termina em master + develop",
-      "hotfix/* → nasce em master, termina em master + develop"
+      "feature/* → nasce em master e termina em master via Pull Request",
+      "release/* → nasce em master, congela validação e termina em master + tag",
+      "hotfix/* → nasce em master e termina em master via Pull Request urgente"
     ],
     "semver": [
       "MAJOR → quebra compatibilidade",
@@ -99,7 +99,7 @@
     "Peça ao time para sugerir nomes reais de branches feature/*.",
     "Mostre pelo menos uma release real no GitHub.",
     "Reforce que SemVer não é só para dev — é a linguagem de risco para QA e produto.",
-    "Enfatize que Git Flow = previsibilidade, não burocracia."
+    "Enfatize que GitHub Workflow = previsibilidade, não burocracia."
   ],
   "transitionHook": "Agora que já sabemos falar a mesma língua e andar nas mesmas estradas, o que muda na vida real da equipa?"
 }

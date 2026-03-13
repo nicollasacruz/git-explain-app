@@ -2,18 +2,19 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { ATOS } from '@/types'
-import { CheckCircle, Circle, ChevronRight, Presentation } from 'lucide-react'
+import { LESSIONS } from '@/types'
+import { ChevronRight, Presentation } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 
 interface NavegacaoApresentadorProps {
-  atoAtual: number
+  moduleSlug: string
 }
 
-export function NavegacaoApresentador({ atoAtual }: NavegacaoApresentadorProps) {
+export function NavegacaoApresentador({ moduleSlug }: NavegacaoApresentadorProps) {
   const pathname = usePathname()
+  const basePath = `/${moduleSlug}`
 
-  const getAtoDetalhes = (atoNumero: number) => {
+  const getLessionDetalhes = (lessionNumero: number) => {
     const detalhes = {
       1: {
         topicos: [
@@ -30,8 +31,8 @@ export function NavegacaoApresentador({ atoAtual }: NavegacaoApresentadorProps) 
         topicos: [
           'Conventional Commits - a gramática comum',
           'Tipos: feat, fix, docs, style, refactor, etc.',
-          'Git Flow - sistema de branches',
-          'Branches: master, develop, feature/*, release/*, hotfix/*',
+          'GitHub Workflow - branches curtas + PR',
+          'Branches: master, feature/*, release/*, hotfix/*',
           'Semantic Versioning - MAJOR.MINOR.PATCH',
           'Tags e Releases no GitHub',
         ],
@@ -40,7 +41,7 @@ export function NavegacaoApresentador({ atoAtual }: NavegacaoApresentadorProps) 
       },
       3: {
         topicos: [
-          'Histórico organizado com Git Flow',
+          'Histórico organizado com Pull Requests e tags',
           'Commits claros com Conventional Commits',
           'Versionamento automático',
           'Changelog gerado automaticamente',
@@ -63,7 +64,7 @@ export function NavegacaoApresentador({ atoAtual }: NavegacaoApresentadorProps) 
         objetivos: 'Inspirar e dar primeiros passos concretos',
       },
     }
-    return detalhes[atoNumero as keyof typeof detalhes]
+    return detalhes[lessionNumero as keyof typeof detalhes]
   }
 
   return (
@@ -74,19 +75,20 @@ export function NavegacaoApresentador({ atoAtual }: NavegacaoApresentadorProps) 
           <Presentation className="w-6 h-6 text-[#d69e2e]" />
           <h1 className="text-xl font-bold text-white">Modo Apresentador</h1>
         </div>
-        <p className="text-sm text-[#cbd5e0]">Guia detalhado para palestra</p>
+        <p className="text-sm text-[#cbd5e0]">Guia detalhado para o module</p>
       </div>
 
-      {/* Navegação dos Atos */}
+      {/* Navegação das Lessions */}
       <div className="space-y-4">
-        <p className="text-xs uppercase text-[#718096] font-semibold mb-3">Os 4 Atos</p>
-        {ATOS.map((ato) => {
-          const isAtivo = pathname === `/ato-${ato.numero}`
-          const detalhes = getAtoDetalhes(ato.numero)
+        <p className="text-xs uppercase text-[#718096] font-semibold mb-3">As 4 Lessions</p>
+        {LESSIONS.map((lession) => {
+          const targetPath = `${basePath}/lession-${lession.numero}`
+          const isAtivo = pathname === targetPath
+          const detalhes = getLessionDetalhes(lession.numero)
 
           return (
             <Card
-              key={ato.numero}
+              key={lession.numero}
               className={`
                 transition-all border-2
                 ${isAtivo ? 'border-[#d69e2e] bg-[#2c5282]' : 'border-[#2c5282] bg-[#1a365d]'}
@@ -94,20 +96,20 @@ export function NavegacaoApresentador({ atoAtual }: NavegacaoApresentadorProps) 
             >
               <CardContent className="p-4">
                 <Link
-                  href={`/ato-${ato.numero}`}
+                  href={targetPath}
                   className="block"
                 >
-                  {/* Header do Ato */}
+                  {/* Header da Lession */}
                   <div className="flex items-start gap-3 mb-3">
-                    <span className="text-3xl">{ato.emoji}</span>
+                    <span className="text-3xl">{lession.emoji}</span>
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-1">
                         <h3 className="font-bold text-white text-lg">
-                          Ato {ato.numero}: {ato.titulo}
+                          Lession {lession.numero}: {lession.titulo}
                         </h3>
                         {isAtivo && <ChevronRight className="w-5 h-5 text-[#d69e2e]" />}
                       </div>
-                      <p className="text-sm text-[#cbd5e0] mb-2">{ato.subtitulo}</p>
+                      <p className="text-sm text-[#cbd5e0] mb-2">{lession.subtitulo}</p>
                       <div className="flex items-center gap-4 text-xs text-[#718096]">
                         <span>⏱️ {detalhes.tempoEstimado}</span>
                       </div>
@@ -148,7 +150,7 @@ export function NavegacaoApresentador({ atoAtual }: NavegacaoApresentadorProps) 
         <ul className="space-y-2 text-sm text-[#cbd5e0]">
           <li className="flex items-start gap-2">
             <span className="text-[#d69e2e]">•</span>
-            <span>Comece cada ato com a história/contexto</span>
+            <span>Comece cada lession com a história/contexto</span>
           </li>
           <li className="flex items-start gap-2">
             <span className="text-[#d69e2e]">•</span>

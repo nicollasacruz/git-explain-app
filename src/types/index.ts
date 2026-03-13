@@ -116,7 +116,7 @@ export const TIPOS_COMMIT: TipoCommitInfo[] = [
 ]
 
 // Tipos de Branch
-export type TipoBranch = 'master' | 'develop' | 'feature' | 'release' | 'hotfix'
+export type TipoBranch = 'master' | 'feature' | 'release' | 'hotfix'
 
 export interface BranchInfo {
   tipo: TipoBranch
@@ -131,42 +131,34 @@ export const TIPOS_BRANCH: BranchInfo[] = [
   {
     tipo: 'master',
     nome: 'master',
-    descricao: 'Código em produção',
+    descricao: 'Branch protegida e pronta para produção',
     origem: '-',
     destino: '-',
     cor: '#e53e3e'
   },
   {
-    tipo: 'develop',
-    nome: 'develop',
-    descricao: 'Integração contínua',
-    origem: 'master',
-    destino: 'release',
-    cor: '#ed8936'
-  },
-  {
     tipo: 'feature',
     nome: 'feature/*',
-    descricao: 'Novas funcionalidades',
-    origem: 'develop',
-    destino: 'develop',
+    descricao: 'Trabalho do dia a dia para novas funcionalidades',
+    origem: 'master',
+    destino: 'master via Pull Request',
     cor: '#38a169'
   },
   {
     tipo: 'release',
     nome: 'release/*',
-    descricao: 'Preparação de versão',
-    origem: 'develop',
-    destino: 'master + develop',
+    descricao: 'Estabilização opcional antes de publicar uma versão',
+    origem: 'master',
+    destino: 'master + tag/release',
     cor: '#d69e2e'
   },
   {
     tipo: 'hotfix',
     nome: 'hotfix/*',
-    descricao: 'Correções urgentes',
+    descricao: 'Correções urgentes em produção',
     origem: 'master',
-    destino: 'master + develop',
-    cor: '#e53e3e'
+    destino: 'master via Pull Request',
+    cor: '#c53030'
   }
 ]
 
@@ -199,8 +191,8 @@ export const EXERCICIOS: Exercicio[] = [
   },
   {
     id: 3,
-    titulo: 'Simulação Git Flow',
-    descricao: 'Pratica o workflow completo do Git Flow com cenários reais',
+    titulo: 'Simulação GitHub Workflow',
+    descricao: 'Pratica o workflow com branches curtas, Pull Requests e releases no GitHub',
     tipo: 'simulacao',
     duracao: '15 min',
     pontuacaoMaxima: 100
@@ -247,8 +239,8 @@ export const EXERCICIOS: Exercicio[] = [
   }
 ]
 
-// Atos da palestra
-export interface Ato {
+// Lessions do curso
+export interface Lession {
   numero: number
   titulo: string
   subtitulo: string
@@ -258,7 +250,7 @@ export interface Ato {
   emoji: string
 }
 
-export const ATOS: Ato[] = [
+export const LESSIONS: Lession[] = [
   {
     numero: 1,
     titulo: 'O Caos',
@@ -272,7 +264,7 @@ export const ATOS: Ato[] = [
     numero: 2,
     titulo: 'A Descoberta',
     subtitulo: 'Existe um jeito melhor...',
-    descricao: 'Conventional Commits, Git Flow e Semantic Versioning',
+    descricao: 'Conventional Commits, GitHub Workflow e Semantic Versioning',
     duracao: '15-20 min',
     exercicios: [1, 2, 3, 4, 5, 6],
     emoji: '💡'
