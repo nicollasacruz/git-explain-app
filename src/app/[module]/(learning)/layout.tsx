@@ -120,6 +120,7 @@ export default function ModuleLayout({ children }: ModuleLayoutProps) {
           lessionAtual={progress.lessionAtual}
           exerciciosCompletos={progress.exerciciosCompletos}
           moduleSlug={resolvedModuleSlug}
+          moduleNome={moduleLabel}
         />
       )}
 

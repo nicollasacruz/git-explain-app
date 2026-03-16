@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
     await prisma.progress.create({
       data: {
         userId: user.id,
-        atoAtual: 1,
+        lessionAtual: 1,
         exerciciosCompletos: [],
         pontuacaoTotal: 0,
       }

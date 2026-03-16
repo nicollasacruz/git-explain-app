@@ -1,14 +1,9 @@
-import { NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
 import { getModuleBySlug } from '@/lib/modules'
 
-interface Params {
-  params: {
-    slug: string
-  }
-}
-
-export async function GET(_: Request, { params }: Params) {
-  const module = await getModuleBySlug(params.slug)
+export async function GET(_: NextRequest, context: { params: Promise<{ slug: string }> }) {
+  const { slug } = await context.params
+  const module = await getModuleBySlug(slug)
 
   if (!module) {
     return NextResponse.json({ error: 'Module não encontrado' }, { status: 404 })
